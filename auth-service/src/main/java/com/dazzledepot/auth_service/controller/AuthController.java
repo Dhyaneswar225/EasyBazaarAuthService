@@ -5,14 +5,17 @@ import com.dazzledepot.auth_service.model.User;
 import com.dazzledepot.auth_service.repository.ResetTokenRepository;
 import com.dazzledepot.auth_service.repository.UserRepository;
 import com.dazzledepot.auth_service.service.JwtService;
+import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.web.bind.annotation.*;
-
+import org.thymeleaf.context.Context;
+import org.thymeleaf.spring6.SpringTemplateEngine;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -31,6 +34,9 @@ public class AuthController {
 
     @Autowired
     private JavaMailSender mailSender;
+
+    @Autowired
+    private SpringTemplateEngine templateEngine;
 
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody User user) {
@@ -86,23 +92,41 @@ public class AuthController {
     }
 
     private void sendResetEmail(String email, String token) {
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo(email);
-        message.setSubject("Password Reset");
-        message.setText("Click this link to reset your password: http://localhost:3000/reset-password?token=" + token);
-        mailSender.send(message);
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setTo(email);
+            helper.setSubject("Reset Your Password - EasyBazaar");
+
+            Context context = new Context();
+            context.setVariable("resetUrl", "http://localhost:3000/reset-password?token=" + token);
+
+            String htmlContent = templateEngine.process("reset-password-email", context);
+            helper.setText(htmlContent, true);
+
+            mailSender.send(message);
+        } catch (Exception e) {
+            e.printStackTrace(); // log properly in production
+        }
     }
+
     private void sendWelcomeEmail(String email, String name) {
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo(email);
-        message.setSubject("Welcome to EasyBazaar!");
-        message.setText(
-                "Dear " + name + ",\n\n" +
-                        "Welcome to EasyBazaar! We're thrilled to have you on board. You can now log in to your account and start shopping.\n\n" +
-                        "Click here to log in: http://localhost:3000/login\n\n" +
-                        "Best regards,\n" +
-                        "The EasyBazaar Team"
-        );
-        mailSender.send(message);
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setTo(email);
+            helper.setSubject("Welcome to EasyBazaar!");
+
+            Context context = new Context();
+            context.setVariable("name", name);
+            context.setVariable("loginUrl", "http://localhost:3000/login");
+
+            String htmlContent = templateEngine.process("welcome-email", context);
+            helper.setText(htmlContent, true);
+
+            mailSender.send(message);
+        } catch (Exception e) {
+            e.printStackTrace(); // Log properly in production
+        }
     }
 }

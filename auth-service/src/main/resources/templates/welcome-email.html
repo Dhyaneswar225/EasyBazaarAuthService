@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to EasyBazaar</title>
+</head>
+<body style="margin:0; padding:0; font-family: Arial, sans-serif; background-color:#f6f6f6;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f6f6f6; padding:20px 0;">
+    <tr>
+        <td align="center">
+            <table width="600" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+
+                <!-- HEADER -->
+                <tr>
+                    <td style="background-color:#ffc107; padding:15px 20px; text-align:left;">
+                        <span style="font-size:22px; font-weight:bold; color:#ffffff; font-family:Arial, sans-serif;">
+                            EasyBazaar
+                        </span>
+                    </td>
+                </tr>
+
+                <!-- BODY -->
+                <tr>
+                    <td style="padding:30px; color:#333;">
+                        <h2 style="margin-top:0; font-size:24px; color:#ffc107;">Welcome, <span th:text="${name}">Customer</span>!</h2>
+                        <p style="font-size:16px; line-height:1.6; margin-bottom:20px;">
+                            Thank you for joining <b>EasyBazaar</b>. We’re excited to have you on board!
+                            You can now explore our wide range of products and enjoy a seamless shopping experience.
+                        </p>
+
+                        <!-- CTA BUTTON -->
+                        <p style="text-align:center; margin:30px 0;">
+                            <a th:href="${loginUrl}"
+                               style="background-color:#ffc107; color:#000000; text-decoration:none; padding:12px 25px; font-size:16px; border-radius:4px; font-weight:bold;">
+                                Log In to EasyBazaar
+                            </a>
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- FOOTER -->
+                <tr>
+                    <td style="background-color:#f2f2f2; padding:15px; text-align:center; font-size:13px; color:#777;">
+                        &copy; 2025 EasyBazaar. All rights reserved.<br>
+                        You are receiving this email because you registered on EasyBazaar.
+                    </td>
+                </tr>
+
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
