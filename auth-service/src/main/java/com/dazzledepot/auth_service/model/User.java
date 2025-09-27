@@ -10,7 +10,19 @@ public class User {
     private String email;
     private String passwordHash;
     private String name;
-    private String address;
+    private String countryCode;
+    private String mobileNumber;
+
+    // Constructors
+    public User() {}
+
+    public User(String email, String passwordHash, String name, String countryCode, String mobileNumber) {
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.name = name;
+        this.countryCode = countryCode;
+        this.mobileNumber = mobileNumber;
+    }
 
     // Getters and setters
     public String getId() {
@@ -45,11 +57,13 @@ public class User {
         this.name = name;
     }
 
-    public String getAddress() {
-        return address;
+    public String getMobileNumber() {
+        return mobileNumber;
     }
 
-    public void setAddress(String address) {
-        this.address = address;
+    public void setMobileNumber(String mobileNumber) {
+        this.mobileNumber = mobileNumber;
     }
+    public String getCountryCode() { return countryCode; }
+    public void setCountryCode(String countryCode) { this.countryCode = countryCode; }
 }
